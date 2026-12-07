@@ -1,4 +1,149 @@
 /* ==========================================================================
+   AI Sandbox — design tokens and base styles
+   ========================================================================== */
+:root {
+  --color-bg:          #F5F9FB;
+  --color-bg-alt:      #EBF3F7;
+  --color-ink:         #16232E;
+  --color-ink-soft:    #4C606E;
+  --color-blue:        #6FA9CE;
+  --color-blue-deep:   #3F7CA0;
+  --color-blue-pale:   #D8EAF3;
+  --color-brass:       #C39A5C;
+  --color-brass-deep:  #A87F44;
+  --color-white:       #FFFFFF;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body:    "Inter", -apple-system, sans-serif;
+  --font-mono:    "JetBrains Mono", monospace;
+
+  --radius: 10px;
+  --shadow-sm: 0 1px 3px rgba(22, 35, 46, 0.08);
+  --shadow-md: 0 8px 24px rgba(22, 35, 46, 0.10);
+  --max-width: 1120px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background: var(--color-bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { font-family: var(--font-display); margin: 0; color: var(--color-ink); }
+
+p { margin: 0 0 1em; color: var(--color-ink-soft); }
+p:last-child { margin-bottom: 0; }
+
+a { color: var(--color-blue-deep); text-decoration: none; }
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--color-ink);
+  color: var(--color-white);
+  padding: 0.75em 1.25em;
+  z-index: 200;
+}
+.skip-link:focus { left: 1em; top: 1em; }
+
+:focus-visible {
+  outline: 2px solid var(--color-brass-deep);
+  outline-offset: 3px;
+}
+
+/* ---- Footer icon ---- */
+.bell-mark { display: inline-flex; width: 32px; height: 32px; }
+.bell-mark.small { width: 24px; height: 24px; }
+.bell-svg { width: 100%; height: 100%; }
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85em 1.7em;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+
+.btn-primary {
+  background: var(--color-ink);
+  color: var(--color-white);
+  box-shadow: var(--shadow-sm);
+}
+.btn-primary:hover { background: #223342; box-shadow: var(--shadow-md); }
+
+.btn-ghost {
+  background: transparent;
+  border-color: rgba(22, 35, 46, 0.25);
+  color: var(--color-ink);
+}
+.btn-ghost:hover { border-color: var(--color-ink); }
+
+.btn-brass {
+  background: var(--color-brass);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-sm);
+}
+.btn-brass:hover { background: var(--color-brass-deep); box-shadow: var(--shadow-md); }
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-blue-deep);
+  margin: 0 0 1em;
+}
+
+/* ==========================================================================
+   Sections (generic)
+   ========================================================================== */
+.section { padding: 96px 24px; }
+.section-inner { max-width: var(--max-width); margin: 0 auto; }
+
+.section-title {
+  font-size: clamp(1.9rem, 3vw, 2.4rem);
+  font-weight: 600;
+  margin-bottom: 0.6em;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.site-footer {
+  padding: 40px 24px;
+  background: var(--color-ink);
+}
+.footer-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.footer-inner .bell-body { fill: rgba(255,255,255,0.5); }
+.footer-inner .bell-knob,
+.footer-inner .bell-clapper { fill: var(--color-brass); }
+.footer-inner p { color: rgba(255,255,255,0.55); font-size: 0.85rem; margin: 0; }
+
+
+/* ==========================================================================
    AI Sandbox — Episode Archive
    Editorial / archival aesthetic with staggered layouts
    ========================================================================== */
@@ -175,7 +320,7 @@
 /* ---- Episode Jump Nav ---- */
 .episode-jump {
   position: sticky;
-  top: var(--header-h);
+  top: 0;
   z-index: 90;
   display: flex;
   align-items: center;
@@ -207,7 +352,7 @@
 
 .episode-jump-list li { flex-shrink: 0; }
 
-/* Keep episode jump targets below the sticky controls and site header. */
+/* Keep episode jump targets below the sticky episode shortcuts. */
 .episode-card { scroll-margin-top: 86px; }
 
 .episode-jump-list a {

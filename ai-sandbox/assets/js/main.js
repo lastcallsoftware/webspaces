@@ -1,6 +1,10 @@
 (function () {
   "use strict";
 
+  // Footer year
+  var yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
   var episodes = window.AI_SANDBOX_EPISODES || [];
 
   var feedEl = document.getElementById("episode-feed");
